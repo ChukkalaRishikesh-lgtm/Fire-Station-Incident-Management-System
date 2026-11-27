@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fire Station Incident Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER: station name, subtitle, demo badge and navigation -->
+  <header>
+    <h1>Fire Station Incident Management System</h1>
+    <p>Incident Monitoring and Resource Dispatch Simulation</p>
+    <p class="demo-badge"><strong>DEMO SIMULATION</strong></p>
+
+    <nav>
+      <ul>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#incidents">Incidents</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#dispatch">Dispatch Board</a></li>
+        <li><a href="#reports">Reports</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <p class="notice"><strong>Sample data only.</strong> All incidents, vehicles and names on this page are fictional.</p>
+
+    <!-- DASHBOARD: summary cards with fictional numbers -->
+    <section id="dashboard">
+      <h2>Dashboard Overview</h2>
+      <p>Incident figures are counted from the saved incident records, so they start at 0 and update as soon as you add, start or close a case. Resource figures are counted from the resource table.</p>
+      <ul class="cards">
+        <li><span class="number" id="count-total">0</span> Total Incidents</li>
+        <li class="card-active"><span class="number" id="count-active">0</span> Active Incidents</li>
+        <li class="card-pending"><span class="number" id="count-pending">0</span> Pending Incidents</li>
+        <li class="card-closed"><span class="number" id="count-closed">0</span> Closed Incidents</li>
+        <li><span class="number" id="count-today">0</span> Today's Incidents</li>
+        <li><span class="number" id="count-engines">0</span> Available Fire Engines</li>
+        <li><span class="number" id="count-teams">0</span> Available Response Teams</li>
+      </ul>
+    </section>
+
+    <!-- INCIDENTS: each incident is an independent article -->
+    <section id="incidents" tabindex="0">
+      <h2>Incident Monitoring</h2>
+      <p>Scroll through the list to see every incident. Closed incidents stay here as history.</p>
+
+      <div id="incident-list"></div>
+    </section>
+
+    <!-- FORM: layout and browser validation only, nothing is saved -->
+    <section id="report-form">
+      <h2>Incident Reporting Form</h2>
+      <p><em>Submitting this form registers the incident and saves it in this browser.</em> Nothing is sent to any server.</p>
+      <p id="form-message" role="status"></p>
+
+      <form id="incident-form" action="#report-form" method="get">
+        <fieldset>
+          <legend>Incident details</legend>
+          <p>
+            <label for="incident-type">Incident type</label>
+            <select id="incident-type" name="incident-type" required>
+              <option value="">Select a type</option>
+              <option>Residential Building Fire</option>
+              <option>Road Traffic Collision</option>
+              <option>Industrial Fire</option>
+              <option>Electrical Fire</option>
+              <option>Vehicle Fire</option>
+            </select>
+          </p>
+          <p>
+            <label for="initial-status">Initial status</label>
+            <select id="initial-status" name="initial-status" required>
+              <option value="Active" selected>Active (being handled now)</option>
+              <option value="Pending">Pending (awaiting action)</option>
+            </select>
+          </p>
+          <p>
+            <label for="incident-location">Incident location</label>
+            <input type="text" id="incident-location" name="incident-location" required>
+          </p>
+          <p>
+            <label for="incident-description">Description</label>
+            <textarea id="incident-description" name="incident-description" rows="4" required></textarea>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Priority</legend>
+          <p>
+            <input type="radio" id="priority-critical" name="priority" value="critical" required>
+            <label for="priority-critical" class="choice">Critical</label>
+          </p>
+          <p>
+            <input type="radio" id="priority-high" name="priority" value="high">
+            <label for="priority-high" class="choice">High</label>
+          </p>
+          <p>
+            <input type="radio" id="priority-medium" name="priority" value="medium">
+            <label for="priority-medium" class="choice">Medium</label>
+          </p>
+          <p>
+            <input type="radio" id="priority-low" name="priority" value="low">
+            <label for="priority-low" class="choice">Low</label>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Report information</legend>
+          <p>
+            <label for="reported-by">Reported by</label>
+            <input type="text" id="reported-by" name="reported-by" required>
+          </p>
+          <p>
+            <label for="report-date">Date</label>
+            <input type="date" id="report-date" name="report-date" required>
+          </p>
+          <p>
+            <label for="report-time">Time</label>
+            <input type="time" id="report-time" name="report-time" required>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Vehicles assigned</legend>
+          <p>
+            <input type="checkbox" id="vehicle-fe01" name="vehicle" value="FE-01">
+            <label for="vehicle-fe01" class="choice">FE-01 Fire Engine</label>
+          </p>
+          <p>
+            <input type="checkbox" id="vehicle-fe02" name="vehicle" value="FE-02">
+            <label for="vehicle-fe02" class="choice">FE-02 Fire Engine</label>
+          </p>
+          <p>
+            <input type="checkbox" id="vehicle-wt02" name="vehicle" value="WT-02">
+            <label for="vehicle-wt02" class="choice">WT-02 Water Tender</label>
+          </p>
+          <p>
+            <input type="checkbox" id="vehicle-rv01" name="vehicle" value="RV-01">
+            <label for="vehicle-rv01" class="choice">RV-01 Rescue Vehicle</label>
+          </p>
+          <p>
+            <input type="checkbox" id="vehicle-am03" name="vehicle" value="AM-03">
+            <label for="vehicle-am03" class="choice">AM-03 Ambulance</label>
+          </p>
+          <p>
+            <input type="checkbox" id="vehicle-lt01" name="vehicle" value="LT-01">
+            <label for="vehicle-lt01" class="choice">LT-01 Ladder Truck</label>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Other resources</legend>
+          <p>
+            <label for="assign-equipment">Equipment assigned</label>
+            <input type="text" id="assign-equipment" name="assign-equipment">
+          </p>
+          <p>
+            <label for="assign-team">Response team</label>
+            <input type="text" id="assign-team" name="assign-team" required>
+          </p>
+        </fieldset>
+
+        <p>
+          <input type="checkbox" id="fictional" name="fictional" required>
+          <label for="fictional" class="choice">I understand this is fictional demonstration data.</label>
+        </p>
+        <button type="submit">Submit report</button>
+      </form>
+    </section>
+
+    <!-- RESOURCES: table of vehicles and equipment -->
+    <section id="resources">
+      <h2>Fire-Response Resources</h2>
+      <table>
+        <caption>Sample resources (fictional data)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Resource ID</th>
+            <th scope="col">Type</th>
+            <th scope="col">Vehicle / Equipment</th>
+            <th scope="col">Personnel</th>
+            <th scope="col">Availability</th>
+            <th scope="col">Current Assignment</th>
+          </tr>
+        </thead>
+        <tbody id="resource-rows"></tbody>
+      </table>
+    </section>
+
+    <!-- DISPATCH BOARD: workflow and sample dispatch records -->
+    <section id="dispatch">
+      <h2>Dispatch Board</h2>
+
+      <figure>
+        <ol>
+          <li>Incident Reported</li>
+          <li>Incident Assessed</li>
+          <li>Resources Selected</li>
+          <li>Dispatch Simulated</li>
+          <li>Incident Resolved</li>
+        </ol>
+        <figcaption>Static dispatch workflow (steps shown in order only).</figcaption>
+      </figure>
+
+      <table>
+        <caption>Illustrative dispatch records (fictional data)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Incident ID</th>
+            <th scope="col">Category and Priority</th>
+            <th scope="col">Recommended Vehicle</th>
+            <th scope="col">Equipment</th>
+            <th scope="col">Response Team</th>
+            <th scope="col">Assignment Status</th>
+            <th scope="col">Details</th>
+          </tr>
+        </thead>
+        <tbody id="dispatch-rows"></tbody>
+      </table>
+
+      <p><strong>Note:</strong> this board updates automatically when you add or close a case. It is a simulation, so nothing is really dispatched.</p>
+    </section>
+
+    <!-- GUIDELINES: supplementary information -->
+    <aside id="guidelines">
+      <h2>Response Guidelines</h2>
+      <ol>
+        <li>Assess the incident type and severity.</li>
+        <li>Identify the resources required.</li>
+        <li>Verify the availability of suitable vehicles and teams.</li>
+        <li>Prioritize immediate threats to life.</li>
+        <li>Follow official emergency response procedures.</li>
+      </ol>
+      <details>
+        <summary>About the simulated dispatch workflow</summary>
+        <p>A dispatcher would read an incident, compare it with the resource table and choose a vehicle and team. On this page every step is static, so <strong>nothing is actually dispatched</strong>.</p>
+      </details>
+    </aside>
+
+    <!-- REPORTS: static sample activity log -->
+    <section id="reports" tabindex="0">
+      <h2>Reports and Activity Log</h2>
+      <p>Shows the status and resources of each incident. It updates automatically and is not a real record.</p>
+
+      <div id="report-list"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER: project details and disclaimer -->
+  <footer>
+    <h2>Fire Station Incident Management System</h2>
+    <p>Objective: to show how a fire station could organize incident and resource information in a simulated dispatch interface.</p>
+    <p><strong>Academic demo project.</strong> This website is not connected to a real emergency dispatch service.</p>
+    <address>
+      Fictional Station 7, 100 Example Street, Sampletown<br>
+      Phone: 000-0000 (not a real number)
+    </address>
+    <p><small>&copy; 2026 Fire Station Incident Management System. Student project.</small></p>
+  </footer>
+
+  <!-- Confirmation dialog for Close Case (opened by script.js) -->
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Close this case?</h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="btn-secondary" autofocus>Keep open</button>
+        <button type="submit" value="close" class="btn-close">Close Case</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Success and error notifications are added here by script.js -->
+  <div id="toast-area" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
