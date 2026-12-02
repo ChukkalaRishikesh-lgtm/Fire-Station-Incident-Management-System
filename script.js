@@ -378,6 +378,17 @@ function renderAll() {
   updateVehicleOptions();
 }
 
+// ===== SESSION GUARD =====
+// Incident actions need a valid login. If the session ended while the page was open,
+// the visitor is sent back to the login page and nothing is changed.
+function ensureSignedIn() {
+  if (FireAuth.getSession() === null) {
+    FireAuth.redirectToLogin("expired");
+    return false;
+  }
+  return true;
+}
+
 // ===== ACTIONS =====
 // Returns a message describing what is wrong with the form, or "" if it is fine
 function checkReport(data) {
@@ -406,6 +417,7 @@ function failReport(text) {
 
 function addIncident(event) {
   event.preventDefault();
+  if (!ensureSignedIn()) { return; }
 
   // Use the latest saved data so another tab's changes are not overwritten
   syncFromStorage();
@@ -490,6 +502,7 @@ function updateIncident(id, changes) {
 
 // Checks the incident exists and can still be closed. Returns the incident, or null after showing an error.
 function findClosable(id) {
+  if (!ensureSignedIn()) { return null; }
   syncFromStorage();
   var inc = typeof id === "string" ? findIncident(id) : null;
   if (inc === null) {
@@ -536,6 +549,7 @@ function closeIncident(id) {
 }
 
 function startHandling(id) {
+  if (!ensureSignedIn()) { return; }
   syncFromStorage();
   var inc = typeof id === "string" ? findIncident(id) : null;
   if (inc === null) {
@@ -588,6 +602,38 @@ window.addEventListener("pageshow", function (event) {
 });
 // "Today's Incidents" must roll over at midnight without a reload
 setInterval(renderDashboard, 60000);
+
+// ----- Logout (clears the session only; incident records are never touched) -----
+var logoutDialog = document.getElementById("logout-dialog");
+
+function showSessionInfo() {
+  var session = FireAuth.getSession();
+  var info = document.getElementById("session-info");
+  if (session !== null) {
+    info.textContent = "Logged in as " + session.name + " (" + session.email + ")";
+    info.hidden = false;
+  }
+}
+
+function logOut() {
+  FireAuth.signOut();
+  FireAuth.redirectToLogin("loggedout");
+}
+
+document.getElementById("logout-button").addEventListener("click", function () {
+  if (typeof logoutDialog.showModal === "function") {
+    logoutDialog.returnValue = "";
+    logoutDialog.showModal();
+  } else if (window.confirm("Log out of FireRescue 360? Your incident records are kept.")) {
+    logOut();
+  }
+});
+
+logoutDialog.addEventListener("close", function () {
+  if (this.returnValue === "logout") { logOut(); }
+});
+
+showSessionInfo();
 
 var loaded = readStorage();
 if (loaded.ok) {
