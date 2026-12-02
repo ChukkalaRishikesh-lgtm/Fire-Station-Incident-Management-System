@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fire Station Incident Management System</title>
   <link rel="stylesheet" href="style.css">
+  <!-- Session guard: runs before the page draws. Visitors without a valid session are sent to login.html -->
+  <script src="auth.js"></script>
+  <script>FireAuth.requireSession();</script>
 </head>
 <body>
 
@@ -13,6 +16,7 @@
     <h1>Fire Station Incident Management System</h1>
     <p>Incident Monitoring and Resource Dispatch Simulation</p>
     <p class="demo-badge"><strong>DEMO SIMULATION</strong></p>
+    <p class="session-info" id="session-info" hidden></p>
 
     <nav>
       <ul>
@@ -21,6 +25,7 @@
         <li><a href="#resources">Resources</a></li>
         <li><a href="#dispatch">Dispatch Board</a></li>
         <li><a href="#reports">Reports</a></li>
+        <li class="nav-logout"><button type="button" id="logout-button">Logout</button></li>
       </ul>
     </nav>
   </header>
@@ -272,6 +277,18 @@
       <div class="dialog-actions">
         <button type="submit" value="cancel" class="btn-secondary" autofocus>Keep open</button>
         <button type="submit" value="close" class="btn-close">Close Case</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmation dialog for Logout (opened by script.js) -->
+  <dialog id="logout-dialog" aria-labelledby="logout-title">
+    <form method="dialog">
+      <h2 id="logout-title">Log out of FireRescue 360?</h2>
+      <p>Your incident records and dashboard statistics are kept. You will need to log in again to see them.</p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="btn-secondary" autofocus>Stay logged in</button>
+        <button type="submit" value="logout" class="btn-close">Logout</button>
       </div>
     </form>
   </dialog>
