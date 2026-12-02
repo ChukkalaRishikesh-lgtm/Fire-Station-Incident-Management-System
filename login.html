@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in - FireRescue 360</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+  <div class="login-layout">
+
+    <!-- LEFT: branding, description and illustration -->
+    <header class="brand-panel">
+      <div class="brand-content">
+        <a class="logo" href="login.html" aria-label="FireRescue 360 home">
+          <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <rect width="48" height="48" rx="12" fill="#c8102e"/>
+            <path d="M25 8c1 6-4 8-4 14 0 2 1 4 3 5-1-3 1-5 3-7 1 3 5 5 5 10a9 9 0 0 1-18 0c0-5 3-7 5-11 2-3 6-5 6-11z" fill="#ffffff"/>
+            <path d="M24 40a4.5 4.5 0 0 1-4.5-4.5c0-2.5 2.5-3.500 3.500-6 1 1.500 5.500 3 5.500 6A4.500 4.500 0 0 1 24 40z" fill="#c8102e"/>
+          </svg>
+          <span class="logo-text">FireRescue 360</span>
+        </a>
+
+        <h1>FireRescue 360</h1>
+        <p class="tagline">Emergency Response &amp; Incident Management System</p>
+        <p class="description">Coordinate emergency responses, monitor incidents as they unfold, and manage fire engines, crews and equipment from one place, so the right resources reach the scene faster.</p>
+      </div>
+
+      <!-- CSS/SVG illustration: fire engine with ladder raised beside a burning building -->
+      <svg class="scene" viewBox="0 0 520 280" role="img" aria-label="Illustration of a fire engine with its ladder raised beside a burning building">
+        <defs>
+          <radialGradient id="glow" cx="40%" cy="62%" r="42%">
+            <stop offset="0" stop-color="#ff7a1a" stop-opacity="0.55"/>
+            <stop offset="1" stop-color="#c8102e" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="520" height="280" fill="url(#glow)"/>
+
+        <!-- skyline -->
+        <g fill="#16335c">
+          <rect x="0" y="150" width="62" height="110"/>
+          <rect x="70" y="112" width="52" height="148"/>
+          <rect x="330" y="96" width="78" height="164"/>
+          <rect x="418" y="146" width="102" height="114"/>
+        </g>
+
+        <!-- burning building -->
+        <rect x="150" y="76" width="142" height="184" fill="#1f4278"/>
+        <g fill="#ffd23f">
+          <rect x="166" y="104" width="18" height="22"/><rect x="200" y="104" width="18" height="22"/><rect x="258" y="104" width="18" height="22"/>
+          <rect x="166" y="146" width="18" height="22"/><rect x="230" y="146" width="18" height="22"/><rect x="258" y="146" width="18" height="22"/>
+          <rect x="200" y="188" width="18" height="22"/><rect x="258" y="188" width="18" height="22"/>
+        </g>
+        <g fill="#0b1f3a">
+          <rect x="230" y="104" width="18" height="22"/><rect x="200" y="146" width="18" height="22"/>
+          <rect x="166" y="188" width="18" height="22"/><rect x="230" y="188" width="18" height="22"/>
+        </g>
+        <g class="flames">
+          <path d="M168 78c-8-24 14-32 8-58 24 18 30 38 22 58z" fill="#ff7a1a"/>
+          <path d="M214 78c-6-34 20-44 14-72 30 24 34 50 24 72z" fill="#c8102e"/>
+          <path d="M255 78c-6-22 12-30 8-50 20 14 26 32 18 50z" fill="#ff7a1a"/>
+          <path d="M222 78c-2-16 8-22 6-36 12 10 14 24 8 36z" fill="#ffd23f"/>
+        </g>
+
+        <!-- ground -->
+        <rect x="0" y="250" width="520" height="30" fill="#0a1a30"/>
+
+        <!-- hose and ladder -->
+        <path d="M312 204q-40-40-62-110" fill="none" stroke="#7fc4ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/>
+        <line x1="334" y1="186" x2="268" y2="96" stroke="#cfd6e0" stroke-width="3"/>
+        <line x1="348" y1="186" x2="282" y2="96" stroke="#cfd6e0" stroke-width="3"/>
+        <line x1="341" y1="186" x2="275" y2="96" stroke="#cfd6e0" stroke-width="12" stroke-dasharray="2 10"/>
+
+        <!-- fire engine -->
+        <rect x="316" y="196" width="162" height="46" rx="4" fill="#c8102e"/>
+        <path d="M418 196h36l24 22v24h-60z" fill="#9e0c24"/>
+        <path d="M426 202h24l16 16h-40z" fill="#a9d6ff"/>
+        <rect x="428" y="188" width="26" height="6" rx="3" fill="#ffd23f"/>
+        <rect x="326" y="212" width="82" height="4" fill="#ffffff" opacity="0.85"/>
+        <rect x="326" y="222" width="60" height="4" fill="#ffffff" opacity="0.85"/>
+        <circle cx="352" cy="244" r="15" fill="#111827"/><circle cx="352" cy="244" r="6" fill="#cfd6e0"/>
+        <circle cx="448" cy="244" r="15" fill="#111827"/><circle cx="448" cy="244" r="6" fill="#cfd6e0"/>
+      </svg>
+    </header>
+
+    <!-- RIGHT: login form -->
+    <main class="form-panel">
+      <section class="login-card" aria-labelledby="login-title">
+        <h2 id="login-title">Welcome Back</h2>
+        <p class="card-intro">Log in to monitor incidents, dispatch resources and close completed cases.</p>
+
+        <!-- Error, success and information messages appear here -->
+        <div id="login-alert" class="alert" aria-live="polite" hidden></div>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="username" inputmode="email" spellcheck="false" aria-describedby="email-error" placeholder="name@station.org">
+            <p class="field-error" id="email-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-field">
+              <input type="password" id="password" name="password" autocomplete="current-password" aria-describedby="password-error">
+              <button type="button" id="toggle-password" class="toggle-password" aria-controls="password" aria-pressed="false" aria-label="Show password">Show</button>
+            </div>
+            <p class="field-error" id="password-error" hidden></p>
+          </div>
+
+          <div class="form-row">
+            <div class="remember">
+              <input type="checkbox" id="remember" name="remember">
+              <label for="remember">Remember me</label>
+            </div>
+            <a href="#forgot-password" id="forgot-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" id="login-button" class="login-button">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="login-button-text">Log in</span>
+          </button>
+        </form>
+
+        <details class="demo-hint" id="demo-hint" hidden>
+          <summary>Demo account</summary>
+          <p>This is a demonstration. Use these details to try the system:</p>
+          <dl>
+            <dt>Email</dt><dd id="demo-email"></dd>
+            <dt>Password</dt><dd id="demo-password"></dd>
+          </dl>
+          <button type="button" id="fill-demo" class="secondary-button">Fill in demo details</button>
+        </details>
+      </section>
+    </main>
+
+  </div>
+
+  <footer class="login-footer">
+    <p><strong>Academic demo project.</strong> Sign-in here is a frontend demonstration and is not production-secure. Not connected to a real emergency dispatch service.</p>
+    <p><small>&copy; 2026 FireRescue 360. Student project.</small></p>
+  </footer>
+
+  <!-- Forgot password information -->
+  <dialog id="forgot-dialog" aria-labelledby="forgot-title">
+    <form method="dialog">
+      <h2 id="forgot-title">Forgot your password?</h2>
+      <p>Password recovery is not set up in this demonstration, so no email has been or will be sent.</p>
+      <p>In a deployed system, ask your station administrator to reset your password, or use the recovery option of your organisation's sign-in service.</p>
+      <div class="dialog-actions">
+        <button type="submit" class="login-button dialog-close" autofocus>Back to log in</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="auth.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

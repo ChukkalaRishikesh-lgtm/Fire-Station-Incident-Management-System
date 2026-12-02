@@ -1,0 +1,522 @@
+/* ===== login.css - styles for the FireRescue 360 login page =====
+   Colours match the dashboard: navy #0b1f3a, fire-engine red #c8102e. */
+
+:root {
+  --navy: #0b1f3a;
+  --navy-deep: #07162b;
+  --navy-light: #16335c;
+  --red: #c8102e;
+  --red-dark: #9e0c24;
+  --amber: #ff9900;
+  --text: #ffffff;
+  --text-soft: #c9d3e1;
+  --ink: #1a1a1a;
+  --line: #8a94a3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--navy-deep);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background-color: var(--navy-deep);
+}
+
+a {
+  color: #9cc3ff;
+}
+
+/* Visible keyboard focus, same orange as the dashboard */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* ===== Two-column layout ===== */
+.login-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+
+/* ===== Left: brand panel ===== */
+.brand-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 48px 48px 0;
+  background-color: var(--navy);
+  border-right: 5px solid var(--red);
+  overflow: hidden;
+}
+
+.brand-content {
+  max-width: 520px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 36px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 44px;
+  height: 44px;
+}
+
+.logo-text {
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
+.brand-panel h1 {
+  margin: 0 0 8px;
+  font-size: 2.8rem;
+  line-height: 1.1;
+}
+
+.tagline {
+  margin: 0 0 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ff8a9b;
+}
+
+.description {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--text-soft);
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin-top: auto;
+}
+
+/* The flames flicker gently; this is the only motion on the page */
+.flames {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flicker 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(1.06); }
+}
+
+/* ===== Right: login card ===== */
+.form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background-color: var(--navy-deep);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 36px;
+  color: var(--ink);
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.login-card h2 {
+  margin: 0 0 6px;
+  font-size: 1.8rem;
+  color: var(--navy);
+}
+
+.card-intro {
+  margin: 0 0 20px;
+  color: #3d4757;
+}
+
+/* ===== Notification area ===== */
+.alert {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  font-weight: bold;
+  border-left: 6px solid;
+  border-radius: 8px;
+}
+
+.alert[hidden] {
+  display: none;
+}
+
+.alert-error {
+  color: #7d0a1d;
+  background-color: #fdecee;
+  border-left-color: var(--red);
+}
+
+.alert-success {
+  color: #0f4d2d;
+  background-color: #e6f4ec;
+  border-left-color: #14633a;
+}
+
+.alert-info {
+  color: #12356b;
+  background-color: #e8f0fc;
+  border-left-color: #1f5fbf;
+}
+
+/* ===== Form fields ===== */
+.field {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: var(--navy);
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  color: var(--ink);
+  background-color: #ffffff;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="email"]:hover,
+input[type="password"]:hover,
+input[type="text"]:hover {
+  border-color: var(--navy-light);
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="text"]:focus {
+  outline: 3px solid var(--amber);
+  outline-offset: 1px;
+  border-color: var(--navy);
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--red);
+  background-color: #fff8f9;
+}
+
+.field-error {
+  margin: 6px 0 0;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #9e0c24;
+}
+
+.field-error[hidden] {
+  display: none;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 84px;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  min-width: 60px;
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: var(--navy);
+  background-color: #eef1f5;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.toggle-password:hover {
+  background-color: #dbe2ec;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.remember input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+.remember label {
+  margin: 0;
+  font-weight: normal;
+  color: var(--ink);
+}
+
+.form-row a {
+  color: #0b3d91;
+  font-weight: bold;
+}
+
+/* ===== Buttons ===== */
+.login-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 24px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: var(--red-dark);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(158, 12, 36, 0.4);
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.login-button:hover {
+  background-color: var(--red);
+  box-shadow: 0 4px 12px rgba(200, 16, 46, 0.45);
+}
+
+.login-button:disabled {
+  cursor: progress;
+  background-color: #8a1a2b;
+}
+
+/* Spinner is only visible while signing in */
+.spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.login-button[aria-busy="true"] .spinner {
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.secondary-button {
+  padding: 10px 18px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: var(--navy);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.secondary-button:hover {
+  background-color: var(--navy-light);
+}
+
+/* ===== Demo account hint ===== */
+.demo-hint {
+  margin-top: 22px;
+  padding: 12px 14px;
+  color: var(--ink);
+  background-color: #fff1c9;
+  border-left: 6px solid #e09100;
+  border-radius: 8px;
+}
+
+.demo-hint[hidden] {
+  display: none;
+}
+
+.demo-hint summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #6b4200;
+}
+
+.demo-hint p {
+  margin: 10px 0;
+}
+
+.demo-hint dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0 0 12px;
+}
+
+.demo-hint dt {
+  font-weight: bold;
+}
+
+.demo-hint dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: Consolas, "Courier New", monospace;
+}
+
+/* ===== Dialog ===== */
+dialog {
+  width: calc(100% - 32px);
+  max-width: 440px;
+  padding: 24px;
+  color: var(--ink);
+  border: none;
+  border-top: 6px solid var(--red);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+dialog::backdrop {
+  background-color: rgba(7, 22, 43, 0.75);
+}
+
+dialog h2 {
+  margin-top: 0;
+  color: var(--navy);
+}
+
+.dialog-actions {
+  margin-top: 20px;
+}
+
+/* ===== Footer ===== */
+.login-footer {
+  padding: 16px 24px;
+  text-align: center;
+  color: var(--text-soft);
+  background-color: var(--navy);
+  border-top: 5px solid var(--red);
+}
+
+.login-footer p {
+  margin: 4px 0;
+}
+
+/* ===== Tablet: stack the panels ===== */
+@media (max-width: 900px) {
+  .login-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-panel {
+    padding: 32px 24px 0;
+    border-right: none;
+    border-bottom: 5px solid var(--red);
+  }
+
+  .brand-panel h1 {
+    font-size: 2.2rem;
+  }
+
+  .logo {
+    margin-bottom: 20px;
+  }
+
+  .scene {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
+
+/* ===== Mobile: form first, illustration hidden ===== */
+@media (max-width: 600px) {
+  .brand-panel {
+    padding: 24px 20px;
+  }
+
+  .scene,
+  .description {
+    display: none;
+  }
+
+  .brand-panel h1 {
+    font-size: 1.8rem;
+  }
+
+  .tagline {
+    margin-bottom: 0;
+    font-size: 1.05rem;
+  }
+
+  .form-panel {
+    padding: 24px 12px;
+  }
+
+  .login-card {
+    padding: 24px 20px;
+  }
+}
+
+/* ===== Respect reduced-motion settings ===== */
+@media (prefers-reduced-motion: reduce) {
+  .flames {
+    animation: none;
+  }
+
+  .spinner {
+    animation: none;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
